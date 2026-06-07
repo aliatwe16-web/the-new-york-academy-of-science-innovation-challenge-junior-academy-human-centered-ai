@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PromptPilot — AI Learning & Feedback Platform</title>
+    <meta name="description"
+        content="Analyze prompts, answers, and ideas to improve how you use AI with structured feedback, suggestions, and progress tracking." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <div class="app-shell">
+        <header class="site-header">
+            <div class="container nav">
+                <a href="#" class="brand" aria-label="PromptPilot home">
+                    <div class="brand-mark">P</div>
+                    <div class="brand-copy">
+                        <span class="brand-name">PromptPilot</span>
+                        <span class="brand-tag">AI Learning & Feedback Platform</span>
+                    </div>
+                </a>
+
+                <div class="nav-actions">
+                    <button class="icon-button" id="themeToggle" aria-label="Toggle dark mode" title="Toggle theme">
+                        <span class="theme-icon">◐</span>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <main>
+            <section class="hero container reveal">
+                <div class="hero-copy">
+                    <span class="eyebrow">Learn to use AI better, not just faster</span>
+                    <h1>Turn every prompt, answer, or idea into a high-quality learning loop.</h1>
+                    <p class="hero-text">
+                        PromptPilot analyzes your writing, highlights what works, exposes what weakens your results,
+                        and rewrites your input into a stronger version you can learn from.
+                    </p>
+
+                    <div class="hero-metrics">
+                        <div class="metric-card">
+                            <span class="metric-number" id="heroAnalyses">0</span>
+                            <span class="metric-label">Analyses completed</span>
+                        </div>
+                        <div class="metric-card">
+                            <span class="metric-number" id="heroSkillLevel">Beginner</span>
+                            <span class="metric-label">Current AI skill level</span>
+                        </div>
+                        <div class="metric-card">
+                            <span class="metric-number" id="heroCategory">Prompt Writing</span>
+                            <span class="metric-label">Active learning track</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="hero-panel glass-card">
+                    <div class="panel-badge">Structured coaching</div>
+                    <div class="mini-stack">
+                        <div class="mini-line">
+                            <span class="mini-label">Detect clarity</span>
+                            <span class="mini-value success">Strong</span>
+                        </div>
+                        <div class="mini-line">
+                            <span class="mini-label">Specificity</span>
+                            <span class="mini-value warning">Needs work</span>
+                        </div>
+                        <div class="mini-line">
+                            <span class="mini-label">Improvement score</span>
+                            <span class="mini-value accent">+18%</span>
+                        </div>
+                    </div>
+                    <p class="hero-panel-note">
+                        Designed for iterative learning with premium feedback, not one-time output generation.
+                    </p>
+                </div>
+            </section>
+
+            <section class="workspace container reveal">
+                <div class="workspace-grid">
+                    <aside class="history-panel glass-card">
+                        <div class="panel-head">
+                            <div>
+                                <p class="panel-kicker">Saved iterations</p>
+                                <h2>History</h2>
+                            </div>
+                            <button class="text-button danger" id="clearHistoryBtn">Clear</button>
+                        </div>
+
+                        <div class="history-empty" id="historyEmpty">
+                            <p>No history yet.</p>
+                            <span>Your analyses will appear here for quick review.</span>
+                        </div>
+
+                        <div class="history-list" id="historyList" aria-live="polite"></div>
+                    </aside>
+
+                    <section class="analyzer-panel">
+                        <div class="glass-card input-panel">
+                            <div class="panel-head input-header">
+                                <div>
+                                    <p class="panel-kicker">Workspace</p>
+                                    <h2>Analyze your AI input</h2>
+                                </div>
+                                <div class="header-actions">
+                                    <span class="shortcut-hint">Ctrl / ⌘ + Enter</span>
+                                </div>
+                            </div>
+
+                            <div class="controls-row">
+                                <div class="control-group">
+                                    <label for="categorySelect">Category</label>
+                                    <div class="select-wrap">
+                                        <select id="categorySelect" aria-label="Select analysis category">
+                                            <option value="prompt-writing">Prompt Writing</option>
+                                            <option value="research">Research Querying</option>
+                                            <option value="brainstorming">Brainstorming</option>
+                                            <option value="email-drafting">Email Drafting</option>
+                                            <option value="problem-solving">Problem Solving</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="control-group compact">
+                                    <label>Mode</label>
+                                    <div class="mode-pill">AI Coach</div>
+                                </div>
+                            </div>
+
+                            <div class="input-area-wrap">
+                                <label class="visually-hidden" for="userInput">Enter your prompt, answer, or
+                                    idea</label>
+                                <textarea id="userInput" rows="10" placeholder="Paste a prompt, answer, idea, or request here...
+
+Examples:
+• 'Write me a marketing strategy for a new chocolate brand'
+• 'Explain photosynthesis'
+• 'Help me research why my product onboarding is failing'
+• 'Write an email to a client asking for feedback'"></textarea>
+                                <div class="input-meta">
+                                    <span id="charCount">0 characters</span>
+                                    <span id="qualityHint">Tip: include goal, context, and desired output.</span>
+                                </div>
+                            </div>
+
+                            <div class="action-row">
+                                <button class="primary-button" id="analyzeBtn">
+                                    <span class="button-text">Analyze Input</span>
+                                    <span class="button-shine"></span>
+                                </button>
+                                <button class="secondary-button" id="clearBtn">Clear</button>
+                            </div>
+                        </div>
+
+                        <div class="glass-card progress-panel">
+                            <div class="panel-head">
+                                <div>
+                                    <p class="panel-kicker">Progress</p>
+                                    <h2>AI Skill Level</h2>
+                                </div>
+                                <span class="skill-badge" id="skillBadge">Beginner</span>
+                            </div>
+
+                            <div class="score-row">
+                                <div class="score-circle">
+                                    <span id="scoreValue">18</span>
+                                    <small>/ 100</small>
+                                </div>
+                                <div class="score-details">
+                                    <p class="score-label">Current capability score</p>
+                                    <p class="score-description" id="scoreDescription">
+                                        Your prompts need more structure, specificity, and outcome direction.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="progress-bar-wrap" aria-label="AI skill progress">
+                                <div class="progress-bar">
+                                    <div class="progress-fill" id="progressFill"></div>
+                                </div>
+                                <div class="progress-scale">
+                                    <span>Beginner</span>
+                                    <span>Intermediate</span>
+                                    <span>Advanced</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="glass-card feedback-panel reveal" id="feedbackSection">
+                            <div class="panel-head">
+                                <div>
+                                    <p class="panel-kicker">Results</p>
+                                    <h2>AI Feedback</h2>
+                                </div>
+                                <span class="status-pill" id="feedbackStatus">Awaiting analysis</span>
+                            </div>
+
+                            <div class="loading-state hidden" id="loadingState" aria-live="polite">
+                                <div class="loader-orbit">
+                                    <div class="loader-core"></div>
+                                </div>
+                                <p>Analyzing structure, clarity, and improvement potential...</p>
+                            </div>
+
+                            <div class="feedback-content hidden" id="feedbackContent">
+                                <div class="feedback-grid">
+                                    <article class="feedback-card strengths">
+                                        <div class="card-top">
+                                            <span class="feedback-icon">✅</span>
+                                            <h3>Strengths</h3>
+                                        </div>
+                                        <ul id="strengthsList"></ul>
+                                    </article>
+
+                                    <article class="feedback-card weaknesses">
+                                        <div class="card-top">
+                                            <span class="feedback-icon">⚠️</span>
+                                            <h3>Weaknesses</h3>
+                                        </div>
+                                        <ul id="weaknessesList"></ul>
+                                    </article>
+
+                                    <article class="feedback-card suggestions">
+                                        <div class="card-top">
+                                            <span class="feedback-icon">🔧</span>
+                                            <h3>Suggestions</h3>
+                                        </div>
+                                        <ul id="suggestionsList"></ul>
+                                    </article>
+
+                                    <article class="feedback-card improved-version">
+                                        <div class="card-top">
+                                            <span class="feedback-icon">✨</span>
+                                            <h3>Improved Version</h3>
+                                        </div>
+                                        <div class="improved-text" id="improvedVersion"></div>
+                                    </article>
+                                </div>
+
+                                <div class="feedback-footer">
+                                    <div class="rating-block">
+                                        <span>Was this feedback useful?</span>
+                                        <div class="rating-buttons" role="group" aria-label="Rate feedback usefulness">
+                                            <button class="rating-btn" data-rating="1">1</button>
+                                            <button class="rating-btn" data-rating="2">2</button>
+                                            <button class="rating-btn" data-rating="3">3</button>
+                                            <button class="rating-btn" data-rating="4">4</button>
+                                            <button class="rating-btn" data-rating="5">5</button>
+                                        </div>
+                                    </div>
+
+                                    <div class="feedback-actions">
+                                        <button class="secondary-button small" id="copyImprovedBtn">Copy Improved
+                                            Version</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="empty-feedback" id="emptyFeedback">
+                                <p>Your structured feedback will appear here.</p>
+                                <span>Submit a prompt, answer, or idea to get strengths, weaknesses, suggestions, and a
+                                    better version.</span>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </section>
+        </main>
+
+        <footer class="site-footer container">
+            <p>PromptPilot — Learn better AI usage through guided iteration.</p>
+        </footer>
+    </div>
+
+    <div class="toast-container" id="toastContainer" aria-live="polite" aria-atomic="true"></div>
+    <section class="enhancements container reveal">
+        <div class="enhancements-grid">
+            <div class="glass-card templates-panel">
+                <div class="panel-head">
+                    <div>
+                        <p class="panel-kicker">Accelerators</p>
+                        <h2>Quick Templates</h2>
+                    </div>
+                    <span class="status-pill">1-click insert</span>
+                </div>
+
+                <div class="template-list">
+                    <button class="template-card" data-template="prompt">
+                        <span class="template-tag">Prompt Writing</span>
+                        <h3>Structured AI Prompt</h3>
+                        <p>Insert a high-quality prompt scaffold with goal, context, constraints, and output format.</p>
+                    </button>
+
+                    <button class="template-card" data-template="research">
+                        <span class="template-tag">Research</span>
+                        <h3>Research Request</h3>
+                        <p>Generate a template for source-based analysis, comparisons, and evidence-backed summaries.
+                        </p>
+                    </button>
+
+                    <button class="template-card" data-template="email">
+                        <span class="template-tag">Email</span>
+                        <h3>Professional Email Brief</h3>
+                        <p>Use a polished drafting structure for audience, tone, objective, and CTA.</p>
+                    </button>
+
+                    <button class="template-card" data-template="brainstorm">
+                        <span class="template-tag">Ideas</span>
+                        <h3>Brainstorming Prompt</h3>
+                        <p>Ask the AI for multiple creative directions, angles, and differentiated ideas.</p>
+                    </button>
+                </div>
+            </div>
+
+            <div class="glass-card analytics-panel">
+                <div class="panel-head">
+                    <div>
+                        <p class="panel-kicker">Insights</p>
+                        <h2>Learning Analytics</h2>
+                    </div>
+                    <button class="secondary-button small" id="exportHistoryBtn">Export History</button>
+                </div>
+
+                <div class="analytics-grid">
+                    <div class="analytics-card">
+                        <span class="analytics-label">Average Score</span>
+                        <strong id="avgScoreMetric">0</strong>
+                    </div>
+                    <div class="analytics-card">
+                        <span class="analytics-label">Best Score</span>
+                        <strong id="bestScoreMetric">0</strong>
+                    </div>
+                    <div class="analytics-card">
+                        <span class="analytics-label">This Session</span>
+                        <strong id="sessionCountMetric">0</strong>
+                    </div>
+                    <div class="analytics-card">
+                        <span class="analytics-label">Top Category</span>
+                        <strong id="topCategoryMetric">—</strong>
+                    </div>
+                </div>
+
+                <div class="coach-checklist">
+                    <div class="checklist-top">
+                        <h3>Pre-Analysis Checklist</h3>
+                        <span id="inputComplexityBadge" class="complexity-badge">Low specificity</span>
+                    </div>
+                    <ul id="smartChecklist">
+                        <li class="pending">Clear goal</li>
+                        <li class="pending">Useful context</li>
+                        <li class="pending">Defined constraints</li>
+                        <li class="pending">Structured phrasing</li>
+                    </ul>
+                </div>
+
+                <div class="achievement-strip">
+                    <h3>Achievements</h3>
+                    <div class="achievement-list" id="achievementList">
+                        <div class="achievement-badge locked">First Analysis</div>
+                        <div class="achievement-badge locked">Score 70+</div>
+                        <div class="a chievement-badge locked">3 Analyses</div>
+                        <div class="achievement-badge locked">Prompt Improver</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- FOOTER -->
+    <footer style="background:#0b1220; border-top:1px solid rgba(255,255,255,0.08); padding:20px 15px;">
+        <div style="max-width:1200px; margin:auto; text-align:center;">
+
+            <h3 style="color:#ffffff; font-size:20px; margin:0 0 8px;">
+                Singularity Solvers
+            </h3>
+
+            <p style="color:#64748b; font-size:14px; margin:0;">
+                © 2026 Singularity Solvers Team. All rights reserved.
+            </p>
+
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
